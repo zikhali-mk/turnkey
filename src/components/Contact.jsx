@@ -1,5 +1,10 @@
 import React, { useState } from "react";
-import { FaEnvelope, FaPhone, FaMapMarkerAlt, FaClock } from "react-icons/fa";
+import {
+  FaEnvelope,
+  FaPhone,
+  FaMapMarkerAlt,
+  FaClock,
+} from "react-icons/fa";
 import { motion } from "framer-motion";
 
 function ContactSection() {
@@ -8,258 +13,358 @@ function ContactSection() {
 
   const onSubmit = async (event) => {
     event.preventDefault();
+
     setIsSubmitting(true);
-    setResult("Sending your message...");
-    
+    setResult("Submitting your request...");
+
     const formData = new FormData(event.target);
-    formData.append("access_key", "951966d0-4c89-44d5-9994-141b01990e40"); // Replace with your actual key
+
+    formData.append(
+      "access_key",
+      "951966d0-4c89-44d5-9994-141b01990e40"
+    );
 
     try {
-      const response = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        body: formData
-      });
+      const response = await fetch(
+        "https://api.web3forms.com/submit",
+        {
+          method: "POST",
+          body: formData,
+        }
+      );
 
       const data = await response.json();
 
       if (data.success) {
-        setResult("Message sent successfully! We'll be in touch soon.");
+        setResult(
+          "Thank you! Your request has been submitted successfully."
+        );
         event.target.reset();
       } else {
-        console.log("Error", data);
         setResult("Something went wrong. Please try again.");
       }
     } catch (error) {
-      console.log("Error", error);
-      setResult("An error occurred. Please try again later.");
+      console.log(error);
+      setResult("Unable to submit your request.");
     } finally {
       setIsSubmitting(false);
     }
   };
 
   return (
-    <section id="contact" className="relative w-full py-20 md:py-28 overflow-hidden">
-      {/* Background Image with Overlay */}
-      <div className="absolute inset-0 z-0">
-        <img src="/dark-bg2.jpg" alt="Dark background" className="w-full h-full object-cover brightness-50" />
-        <div className="absolute inset-0 bg-black/70"></div>
-      </div>
-      
-      {/* Content Container */}
-      <div className="relative z-10 container mx-auto px-4">
-        {/* Section Header */}
-        <div className="text-center mb-16">
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-            className="inline-block"
-          >
-            <div className="flex items-center justify-center mb-4">
-              <div className="h-1 w-10 bg-warning"></div>
-              <p className="mx-4 text-warning font-semibold">GET IN TOUCH</p>
-              <div className="h-1 w-10 bg-warning"></div>
-            </div>
-            <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">Contact Us</h2>
-            <p className="text-gray-300 max-w-2xl mx-auto">
-              Ready to elevate your event experience? Reach out to us for inquiries, 
-              bookings, or to discuss how we can make your special occasion unforgettable.
-            </p>
-          </motion.div>
-        </div>
+    <section
+      id="contact"
+      className="relative py-20 overflow-hidden"
+    >
+      {/* Background */}
+      <div className="absolute inset-0">
+        <img
+          src="/dark-bg2.jpg"
+          alt=""
+          className="w-full h-full object-cover brightness-200"
+        />
 
-        {/* Contact Content - Two Columns */}
-        <div className="grid md:grid-cols-2 gap-12 items-start">
-          {/* Left Column - Contact Form */}
-          <motion.div 
-            initial={{ opacity: 0, x: -50 }}
+        <div className="absolute inset-0 bg-black/75"></div>
+      </div>
+
+      <div className="relative z-10 container mx-auto px-4">
+
+        {/* Heading */}
+        <motion.div
+          initial={{ opacity: 0, y: 25 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: .7 }}
+          viewport={{ once: true }}
+          className="text-center mb-16"
+        >
+          <div className="flex items-center justify-center mb-4">
+            <div className="h-1 w-10 bg-warning"></div>
+
+            <p className="mx-4 text-warning font-semibold">
+              CONTACT US
+            </p>
+
+            <div className="h-1 w-10 bg-warning"></div>
+          </div>
+
+          <h2 className="text-4xl md:text-5xl font-bold text-white mb-5">
+            Request a Free Quote
+          </h2>
+
+          <p className="text-gray-300 max-w-3xl mx-auto leading-8">
+            Whether you're planning a new home, commercial building,
+            renovation or complete turnkey construction project,
+            we're here to help. Contact our experienced team today
+            for professional advice and a free quotation.
+          </p>
+        </motion.div>
+
+        {/* Content */}
+        <div className="grid lg:grid-cols-2 gap-12">
+
+          {/* Contact Form */}
+          <motion.div
+            initial={{ opacity: 0, x: -40 }}
             whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: .7 }}
             viewport={{ once: true }}
-            className="bg-black/40 backdrop-blur-sm p-8 rounded-2xl border border-white/10"
+            className="bg-black/40 backdrop-blur-sm border border-white/10 rounded-2xl p-8"
           >
-            <h3 className="text-2xl font-bold text-warning mb-6">Send Us a Message</h3>
-            
-            <form onSubmit={onSubmit} className="space-y-6">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                <div className="space-y-2">
-                  <label htmlFor="name" className="text-white font-medium block">Full Name</label>
-                  <input 
-                    type="text" 
-                    id="name" 
-                    name="name" 
-                    required 
-                    className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-warning/50 text-white"
-                    placeholder="Your name"
+
+            <h3 className="text-3xl font-bold text-warning mb-8">
+              Request Your Quote
+            </h3>
+
+            <form
+              onSubmit={onSubmit}
+              className="space-y-6"
+            >
+
+              {/* Name & Email */}
+
+              <div className="grid md:grid-cols-2 gap-6">
+
+                <div>
+                  <label className="block text-white mb-2">
+                    Full Name
+                  </label>
+
+                  <input
+                    type="text"
+                    name="name"
+                    required
+                    placeholder="John Doe"
+                    className="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white outline-none focus:border-warning"
                   />
                 </div>
-                
-                <div className="space-y-2">
-                  <label htmlFor="email" className="text-white font-medium block">Email Address</label>
-                  <input 
-                    type="email" 
-                    id="email" 
-                    name="email" 
-                    required 
-                    className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-warning/50 text-white"
-                    placeholder="Your email"
+
+                <div>
+                  <label className="block text-white mb-2">
+                    Email Address
+                  </label>
+
+                  <input
+                    type="email"
+                    name="email"
+                    required
+                    placeholder="example@email.com"
+                    className="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white outline-none focus:border-warning"
                   />
                 </div>
+
               </div>
-              
-              <div className="space-y-2">
-                <label htmlFor="phone" className="text-white font-medium block">Phone Number (Optional)</label>
-                <input 
-                  type="tel" 
-                  id="phone" 
-                  name="phone" 
-                  className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-warning/50 text-white"
-                  placeholder="Your Phone Number"
+
+              {/* Phone */}
+
+              <div>
+                <label className="block text-white mb-2">
+                  Phone Number
+                </label>
+
+                <input
+                  type="tel"
+                  name="phone"
+                  placeholder="07X XXX XXXX"
+                  className="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white outline-none focus:border-warning"
                 />
               </div>
-              
-              <div className="space-y-2">
-                <label htmlFor="event_type" className="text-white font-medium block">Event Type</label>
-                <select 
-                  id="event_type" 
-                  name="event_type" 
+
+              {/* Message */}
+
+              <div>
+                <label className="block text-white mb-2">
+                  Project Details
+                </label>
+
+                <textarea
+                  rows={6}
+                  name="message"
                   required
-                  className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-warning/50 text-white"
-                >
-                  <option value="" className="bg-gray-900">Select event type</option>
-                  <option value="Wedding" className="bg-gray-900">Wedding</option>
-                  <option value="Corporate" className="bg-gray-900">Corporate Event</option>
-                  <option value="Birthday" className="bg-gray-900">Birthday Party</option>
-                  <option value="Gala" className="bg-gray-900">Gala Dinner</option>
-                  <option value="Other" className="bg-gray-900">Other</option>
-                </select>
-              </div>
-              
-              <div className="space-y-2">
-                <label htmlFor="message" className="text-white font-medium block">Your Message</label>
-                <textarea 
-                  id="message" 
-                  name="message" 
-                  required 
-                  rows={5}
-                  className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-warning/50 text-white resize-none"
-                  placeholder="Tell us about your event and requirements..."
+                  placeholder="Tell us about your construction project, renovation, architectural design or any turnkey contracting services you require..."
+                  className="w-full resize-none bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white outline-none focus:border-warning"
                 ></textarea>
               </div>
-              
-              <div>
-                <button 
-                  type="submit" 
-                  disabled={isSubmitting}
-                  className="w-full py-4 px-6 bg-gradient-to-r from-amber-500 to-warning text-black font-bold rounded-lg transition-all hover:from-warning hover:to-amber-500 disabled:opacity-70 flex items-center justify-center"
+
+              {/* Button */}
+
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="btn btn-warning w-full btn-lg"
+              >
+                {isSubmitting
+                  ? "Submitting..."
+                  : "Request Quote"}
+              </button>
+
+              {result && (
+                <div
+                  className={`mt-4 rounded-lg p-4 text-center ${
+                    result.includes("successfully")
+                      ? "bg-green-900/40 text-green-300"
+                      : "bg-yellow-900/40 text-yellow-300"
+                  }`}
                 >
-                  {isSubmitting ? (
-                    <>
-                      <svg className="animate-spin -ml-1 mr-3 h-5 w-5 text-black" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                        <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                        <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                      </svg>
-                      Sending...
-                    </>
-                  ) : "Send Message"}
-                </button>
-                
-                {result && (
-                  <div className={`mt-4 p-3 rounded-lg text-center ${result.includes("success") ? "bg-green-900/50 text-green-300" : "bg-amber-900/50 text-amber-300"}`}>
-                    {result}
-                  </div>
-                )}
-              </div>
+                  {result}
+                </div>
+              )}
             </form>
+
           </motion.div>
 
-          {/* Right Column - Contact Information */}
-          <motion.div 
-            initial={{ opacity: 0, x: 50 }}
+          {/* Contact Information */}
+          <motion.div
+            initial={{ opacity: 0, x: 40 }}
             whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
+            transition={{ duration: 0.7 }}
             viewport={{ once: true }}
             className="space-y-8"
           >
             <div>
-              <h3 className="text-2xl font-bold text-warning mb-6">Contact Information</h3>
-              <p className="text-gray-300 mb-8">
-                Have questions or ready to book our services? Reach out to us through any of the 
-                channels below. Our team is ready to assist you in creating an unforgettable event.
+              <h3 className="text-3xl font-bold text-warning mb-4">
+                Get In Touch
+              </h3>
+
+              <p className="text-gray-300 leading-8">
+                We provide reliable turnkey contracting services for residential,
+                commercial and industrial projects. Whether you need architectural
+                designs, land procurement, bricklaying, carpentry, tiling,
+                plastering or complete construction management, our experienced
+                team is ready to assist you from concept to completion.
               </p>
             </div>
-            
+
             {/* Contact Cards */}
-            <div className="space-y-6">
-              <div className="flex items-start bg-black/40 backdrop-blur-sm p-6 rounded-xl border border-white/10">
-                <div className="bg-warning/20 p-3 rounded-full mr-4">
-                  <FaEnvelope className="text-warning" size={24} />
+            <div className="grid gap-6">
+
+              {/* Phone */}
+              <div className="flex items-center bg-black/40 backdrop-blur-sm border border-white/10 rounded-xl p-5 hover:border-warning transition-all duration-300">
+                <div className="bg-warning/20 p-4 rounded-full mr-5">
+                  <FaPhone className="text-warning text-2xl" />
                 </div>
+
                 <div>
-                  <h4 className="font-bold text-white mb-1">Email Us</h4>
-                  <p className="text-gray-400">For inquiries and bookings</p>
-                  <a href="mailto:info@angeltopclass.co.za" className="text-warning hover:underline">jucusiphokazi10@gmail.com</a>
+                  <h4 className="text-xl font-semibold text-white">
+                    Call / WhatsApp
+                  </h4>
+
+                  <p className="text-gray-400">
+                    Available for quotations & consultations
+                  </p>
+                  <div className="flex flex-col">
+
+                  
+                  <a
+                    href="tel:+263 71 884 9302"
+                    className="text-warning font-semibold hover:underline"
+                  >
+                    +263 71 884 9302
+                  </a>
+
+                  <a
+                    href="tel:0711303182"
+                    className="text-warning font-semibold hover:underline"
+                  >
+                    +263 71 130 3182
+                  </a>
+                  </div>
                 </div>
               </div>
-              
-              <div className="flex items-start bg-black/40 backdrop-blur-sm p-6 rounded-xl border border-white/10">
-                <div className="bg-warning/20 p-3 rounded-full mr-4">
-                  <FaPhone className="text-warning" size={24} />
+
+              {/* Email */}
+              <div className="flex items-center bg-black/40 backdrop-blur-sm border border-white/10 rounded-xl p-5 hover:border-warning transition-all duration-300">
+                <div className="bg-warning/20 p-4 rounded-full mr-5">
+                  <FaEnvelope className="text-warning text-2xl" />
                 </div>
+
                 <div>
-                  <h4 className="font-bold text-white mb-1">WhatsApp/Call Us</h4>
-                  <p className="text-gray-400">We're available 24/7</p>
-                  <a href="tel:+27123456789" className="text-warning hover:underline">+27 72 191 7182</a>
+                  <h4 className="text-xl font-semibold text-white">
+                    Email Address
+                  </h4>
+
+                  <p className="text-gray-400">
+                    Send us your project requirements
+                  </p>
+
+                  <a
+                    href="mailto:Innthecarpenters@gmail.com"
+                    className="text-warning font-semibold hover:underline"
+                  >
+                    Innthecarpenters@gmail.com
+                  </a>
                 </div>
               </div>
-              
-              <div className="flex items-start bg-black/40 backdrop-blur-sm p-6 rounded-xl border border-white/10">
-                <div className="bg-warning/20 p-3 rounded-full mr-4">
-                  <FaMapMarkerAlt className="text-warning" size={24} />
+
+              {/* Service Area */}
+              <div className="flex items-center bg-black/40 backdrop-blur-sm border border-white/10 rounded-xl p-5 hover:border-warning transition-all duration-300">
+                <div className="bg-warning/20 p-4 rounded-full mr-5">
+                  <FaMapMarkerAlt className="text-warning text-2xl" />
                 </div>
+
                 <div>
-                  <h4 className="font-bold text-white mb-1">Our Location</h4>
-                  <p className="text-gray-400">Based in</p>
-                  <p className="text-warning">Johannesburg, South Africa</p>
+                  <h4 className="text-xl font-semibold text-white">
+                    Service Area
+                  </h4>
+
+                  <p className="text-gray-400">
+                    Residential & Commercial Projects
+                  </p>
+
+                  <p className="text-warning font-semibold">
+                    Available Upon Request
+                  </p>
                 </div>
               </div>
-              
-              <div className="flex items-start bg-black/40 backdrop-blur-sm p-6 rounded-xl border border-white/10">
-                <div className="bg-warning/20 p-3 rounded-full mr-4">
-                  <FaClock className="text-warning" size={24} />
+
+              {/* Business Hours */}
+              <div className="flex items-center bg-black/40 backdrop-blur-sm border border-white/10 rounded-xl p-5 hover:border-warning transition-all duration-300">
+                <div className="bg-warning/20 p-4 rounded-full mr-5">
+                  <FaClock className="text-warning text-2xl" />
                 </div>
+
                 <div>
-                  <h4 className="font-bold text-white mb-1">Business Hours</h4>
-                  <p className="text-gray-400">Always available</p>
-                  <p className="text-warning">24/7 Service</p>
+                  <h4 className="text-xl font-semibold text-white">
+                    Business Hours
+                  </h4>
+
+                  <p className="text-gray-400">
+                    Monday - Saturday
+                  </p>
+
+                  <p className="text-warning font-semibold">
+                    8:00 AM - 5:00 PM
+                  </p>
                 </div>
               </div>
+
             </div>
-            
-            
+
+          
           </motion.div>
+
         </div>
       </div>
 
       {/* Decorative Elements */}
-      <div className="absolute top-20 left-10 w-20 h-20 border-2 border-warning/30 rounded-full animate-pulse hidden lg:block"></div>
-      <div className="absolute bottom-40 right-10 w-12 h-12 border-2 border-warning/30 rounded-full animate-pulse hidden lg:block"></div>
-      
-      {/* Custom animation for floating elements */}
+      <div className="absolute top-24 left-12 w-20 h-20 border-2 border-warning/20 rounded-full animate-pulse hidden lg:block"></div>
+
+      <div className="absolute bottom-20 right-12 w-14 h-14 border-2 border-warning/20 rounded-full animate-pulse hidden lg:block"></div>
+
       <style jsx>{`
         @keyframes pulse {
-          0%, 100% {
-            opacity: 0.5;
+          0%,
+          100% {
+            opacity: 0.4;
             transform: scale(1);
           }
           50% {
-            opacity: 0.8;
-            transform: scale(1.05);
+            opacity: 0.9;
+            transform: scale(1.08);
           }
         }
+
         .animate-pulse {
-          animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+          animation: pulse 4s infinite;
         }
       `}</style>
     </section>

@@ -66,10 +66,10 @@ export default function Navbar() {
                             className="flex items-center"
                         >
                             <div className="h-10 w-10 rounded-full bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center mr-3">
-                                <span className="text-white font-bold text-lg">A</span>
+                                <span className="text-white font-bold text-lg">CP</span>
                             </div>
-                            <h1 className="text-xl md:text-2xl font-bold text-warning hidden sm:block">
-                                Angel <span className="text-white">Top Class Events</span>
+                            <h1 className="text-xl md:text-2xl font-bold text-white hidden sm:block">
+                                Turnkey Contracting <span className="text-warning">Services</span>
                             </h1>
                             <h1 className="text-xl font-bold text-warning sm:hidden">
                                 ATCE
@@ -109,13 +109,14 @@ export default function Navbar() {
                                 </motion.div>
                             ))}
                             
-                            <motion.button
+                            <motion.a
                                 whileHover={{ scale: 1.05 }}
                                 whileTap={{ scale: 0.95 }}
+                                href='/#contact'
                                 className="ml-4 px-5 py-2 bg-gradient-to-r from-amber-500 to-amber-600 text-white font-medium rounded-lg shadow-lg shadow-amber-500/30 hover:shadow-amber-500/50 transition-all duration-200"
                             >
                                 Book Now
-                            </motion.button>
+                            </motion.a>
                         </div>
                         
                         {/* Mobile Menu Button */}
@@ -157,9 +158,9 @@ export default function Navbar() {
                                             {link.name}
                                         </a>
                                     ))}
-                                    <button className="w-full mt-3 px-5 py-2 bg-gradient-to-r from-amber-500 to-amber-600 text-white font-medium rounded-lg shadow-lg shadow-amber-500/30 hover:shadow-amber-500/50 transition-all duration-200">
+                                    <a href='/#contact' className="w-full mt-3 px-5 py-2 bg-gradient-to-r from-amber-500 to-amber-600 text-white font-medium rounded-lg shadow-lg shadow-amber-500/30 hover:shadow-amber-500/50 transition-all duration-200">
                                         Book Now
-                                    </button>
+                                    </a>
                                 </div>
                             </motion.div>
                         )}
