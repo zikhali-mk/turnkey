@@ -119,7 +119,7 @@ function Hero() {
         </div>
 
         {/* Right Side */}
-        <div className="w-full md:w-1/2 mt-12 md:mt-0 flex justify-center md:justify-end">
+        <div className="w-full md:w-1/2 mt-12 mb-8 md:mt-0 lg:mb-0 flex justify-center md:justify-end">
           <div className="relative w-full max-w-md lg:max-w-lg">
             {/* Decorative Borders */}
             <div className="absolute -top-4 -left-4 w-20 h-20 border-l-4 border-t-4 border-warning"></div>

@@ -66,13 +66,13 @@ export default function Navbar() {
                             className="flex items-center"
                         >
                             <div className="h-10 w-10 rounded-full bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center mr-3">
-                                <span className="text-white font-bold text-lg">CP</span>
+                                <span className="text-white font-bold text-lg">TC</span>
                             </div>
                             <h1 className="text-xl md:text-2xl font-bold text-white hidden sm:block">
                                 Turnkey Contracting <span className="text-warning">Services</span>
                             </h1>
                             <h1 className="text-xl font-bold text-warning sm:hidden">
-                                ATCE
+                                Turnkey
                             </h1>
                         </motion.div>
                         
